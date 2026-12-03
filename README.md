@@ -5,19 +5,17 @@ Base para guardar configuraciones del Casio CT-S1000V por canción. Java 21, Mav
 ## Supabase y VS Code
 
 1. Abre la raíz del repositorio en VS Code e instala las dependencias con `npm --prefix frontend ci`.
-2. Crea `.env.supabase` en esta carpeta con `DB_PASSWORD=contraseña_de_PostgreSQL`. Usa el valor sin comillas. Este archivo y los respaldos están excluidos de Git.
-La carga inicial del 1 de noviembre de 2026 se hizo mediante el editor SQL de Safari y se verificó por conteos y huellas de contenido. La migración está registrada en Supabase con la versión `20261102024955`. Se preservaron las tres canciones, sus configuraciones, partes, catálogos, IDs y secuencias.
+2. Crea `.env.supabase` en esta carpeta y define `DB_PASSWORD` con la contraseña de PostgreSQL del proyecto RePiano (`jwtddxyufvpuzbjdrgxn`), sin comillas. El archivo y los respaldos están excluidos de Git.
+3. Selecciona **RePiano: Supabase** en Ejecutar y depurar. La tarea previa compila React y Java. También puedes ejecutar `npm --prefix frontend run build && ./scripts/run-supabase.sh` desde la terminal.
+4. Abre [RePiano en esta Mac](http://127.0.0.1:8080).
 
-3. Para una copia inicial en una base vacía, con PostgreSQL local disponible y las herramientas `psql`, `pg_dump`, Python 3 y Node instaladas, ejecuta `python3 scripts/migrate-to-supabase.py`. Guarda un respaldo, aplica las migraciones con Supabase CLI y copia los datos conservando IDs y secuencias. Comprueba cada tabla completa mediante conteo y huella de contenido. Si la nube ya contiene datos distintos, se detiene sin sobrescribirlos. No vuelvas a importar la base local después de empezar a trabajar en la nube.
-4. Compila con `npm --prefix frontend run build && ./mvnw -q compile` y ejecuta `./scripts/run-supabase.sh`, o selecciona **RePiano: Supabase** en Ejecutar y depurar de VS Code. Abre http://127.0.0.1:8080.
+Spring Boot se conecta a Supabase mediante JDBC y el Session pooler (puerto 5432, SSL obligatorio). React usa las rutas `/api` del mismo servidor. El perfil `supabase` valida el esquema de la base al arrancar. Los cambios de esquema se aplican mediante `supabase/migrations/`.
 
-VS Code ejecuta la tarea **RePiano: preparar** antes de iniciar: compila React y Java. También puedes usar **RePiano: iniciar** desde las tareas.
+Las siete tablas tienen RLS y el acceso de `anon` y `authenticated` está revocado. Spring Boot y React se ejecutan en esta Mac. Los borradores, preferencias y proyectos que el navegador conserva en su almacenamiento local se usan desde el mismo navegador y dirección.
 
-El perfil `supabase` usa el Session pooler del proyecto por el puerto 5432, SSL obligatorio y hasta tres conexiones. Conserva `ddl-auto=validate`: los cambios de estructura se conservan en `supabase/migrations/`. El arranque aplica además `db/instrumento.sql`, una migración idempotente que añade `instrumento` a las canciones existentes y las conserva como piano. No importa ni sustituye datos.
+Para una copia inicial, usa `python3 scripts/migrate-to-supabase.py` con PostgreSQL local disponible y `psql`, `pg_dump`, Python 3 y Node instalados. El script guarda respaldos privados, aplica las migraciones y verifica el contenido de cada tabla y las secuencias de la copia. Si el destino ya tiene datos distintos, detiene la importación de filas.
 
-Las siete tablas tienen RLS y acceso bloqueado para `anon` y `authenticated`. La aplicación accede mediante el backend JDBC; no se coloca ninguna contraseña en React. El backend se sirve solo en esta Mac con este perfil. Los datos viven en Supabase, pero la web y Java siguen ejecutándose localmente; alojarlos para acceso por Internet requiere un despliegue adicional con autenticación.
-
-Referencia: [guía oficial de Spring Boot con Supabase](https://supabase.com/docs/guides/getting-started/quickstarts/spring-boot).
+[Guía oficial de Spring Boot con Supabase](https://supabase.com/docs/guides/getting-started/quickstarts/spring-boot).
 
 ## Preparar PostgreSQL en pgAdmin 4
 
@@ -130,7 +128,7 @@ Command + clic (Ctrl + clic en otros teclados) añade o retira notas de la selec
 
 Los solos de una canción existente se guardan automáticamente en PostgreSQL mediante `PUT /api/canciones/{id}/solos`, de forma independiente de las configuraciones del instrumento. El pie indica si están guardados, pendientes o sin conexión. Una cola serializa las escrituras y una revisión por canción rechaza cambios de otra pestaña con HTTP 409. La copia local pendiente se conserva y se reintenta al recuperar conexión mientras el editor sigue abierto. Al volver a una canción se abre la versión del servidor. Un borrador antiguo vacío ya no oculta los solos guardados. «Descargar respaldo», en Ajustes del piano o en el paso Guardar, exporta la canción del editor a JSON. Las canciones nuevas requieren su primer Guardar para obtener un ID y activar el guardado automático.
 
-La migración idempotente `sql/09_solos_permanentes.sql`, también incluida en el arranque y en `supabase/migrations/`, añade `solos_piano`, `solo_piano_predeterminado` y `revision_solos`. Convierte el solo de piano anterior en el primer elemento de la colección sin borrar sus notas. `solo_piano` se mantiene como reflejo del predeterminado para compatibilidad. Los solos de guitarra continúan en `canciones.solos`. No hay caducidad programada para estas partituras ni para sus enlaces.
+La migración idempotente `sql/09_solos_permanentes.sql`, también incluida en el arranque local y en `supabase/migrations/`, añade `solos_piano`, `solo_piano_predeterminado` y `revision_solos`. Convierte el solo de piano anterior en el primer elemento de la colección sin borrar sus notas. `solo_piano` se mantiene como reflejo del predeterminado para compatibilidad. Los solos de guitarra continúan en `canciones.solos`. No hay caducidad programada para estas partituras ni para sus enlaces.
 
 Junto a «Eliminar todo», el selector muestra los solos de la canción y permite «Agregar solo». En Ajustes se elige el solo predeterminado al abrir la canción. Cada solo conserva sus canales, teclas, sustain, enlaces y líneas de reemplazo. Los enlaces tienen nombre y desfase propio; «Solo sonido MIDI» reproduce el piano sin acompañamiento. YouTube, SoundCloud y los archivos de audio admitidos usan el mismo minuto MIDI más el desfase del enlace. Spotify y Apple Music conservan sus restricciones de sincronización indicadas en la interfaz.
 

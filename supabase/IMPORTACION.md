@@ -1,4 +1,24 @@
-# Importación inicial a Supabase
+# Importaciones de RePiano a Supabase
+
+## Proyecto vigente
+
+El 3 de diciembre de 2026 se aplicaron las ocho migraciones al proyecto `jwtddxyufvpuzbjdrgxn`, hasta `20261109160000_persistent_solos`. La copia inicial conservó el contenido de las siete tablas de PostgreSQL local y el estado de sus seis secuencias.
+
+Después se incorporó la biblioteca del proyecto anterior. En las tres canciones compartidas se completaron los campos vacíos de solos, letra o enlaces. Las configuraciones de ambos orígenes conservaron sus IDs y valores, incluso cuando compartían nombre. Las seis secuencias quedaron por delante de los IDs conservados.
+
+| Tabla | Filas verificadas |
+| --- | ---: |
+| canciones | 32 |
+| configuraciones | 36 |
+| partes_configuracion | 96 |
+| tonos | 802 |
+| funciones_perilla | 24 |
+| ajustes_perilla | 58 |
+| parametros_adicionales | 49 |
+
+La unificación se verificó fila por fila antes de confirmar la transacción y después de volver a conectarse. Se guardaron respaldos privados de los dos orígenes. RLS sigue habilitado en las siete tablas, con las operaciones de datos revocadas para `anon` y `authenticated`.
+
+## Importación inicial al proyecto anterior
 
 Fecha: 1 de noviembre de 2026 (America/Lima).
 Proyecto: ezpjfgtryonbghldzonb (RePiano).
