@@ -14,9 +14,12 @@ COPY --from=frontend /build/src/main/resources/static/ src/main/resources/static
 RUN ./mvnw --batch-mode -DskipTests package
 
 FROM eclipse-temurin:21-jre-noble
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libsndfile1 python3.12-venv \
-    && rm -rf /var/lib/apt/lists/*
+ARG INSTALL_AUDIO=true
+RUN if [ "$INSTALL_AUDIO" = true ]; then \
+      apt-get update \
+      && apt-get install -y --no-install-recommends libsndfile1 python3.12-venv \
+      && rm -rf /var/lib/apt/lists/*; \
+    fi
 
 WORKDIR /app
 ENV HF_HOME=/app/.cache/huggingface \
@@ -28,7 +31,7 @@ RUN useradd --create-home --shell /usr/sbin/nologin repiano \
     && chown repiano:repiano /app
 USER repiano
 COPY --chown=repiano:repiano scripts/audio/ scripts/audio/
-RUN ./scripts/audio/preparar.sh
+RUN if [ "$INSTALL_AUDIO" = true ]; then ./scripts/audio/preparar.sh; fi
 COPY --from=backend /build/target/repiano-0.0.1-SNAPSHOT.jar repiano.jar
 
 CMD ["sh", "-c", "exec java -jar repiano.jar --server.port=${PORT:-8080}"]

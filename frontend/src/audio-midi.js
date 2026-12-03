@@ -9,7 +9,7 @@ export async function transcribeAudio(file, signal, onStatus, mode = 'piano', pr
   });
   if (response.status === 413) throw new Error('Elige un archivo de hasta 128 MB.');
   if (response.status === 429) throw new Error('Hay otra transcripción en curso. Inténtalo cuando termine.');
-  if (response.status === 503) throw new Error('Falta preparar el motor de audio en el servidor de RePiano.');
+  if (response.status === 503) throw new Error('La conversión de MP3 y MP4 a MIDI no está disponible en este servidor. Puedes importar un archivo MIDI.');
   if (!response.ok || !response.headers.get('content-type')?.includes('application/x-ndjson'))
     throw new Error('No se pudo conectar con el motor de audio. Vuelve a intentarlo.');
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
