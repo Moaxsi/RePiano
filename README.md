@@ -4,6 +4,8 @@ Base para guardar configuraciones del Casio CT-S1000V por canción. Java 21, Mav
 
 ## Supabase y VS Code
 
+Supa: Moaxsi.56@
+
 1. Abre la raíz del repositorio en VS Code e instala las dependencias con `npm --prefix frontend ci`.
 2. Crea `.env.supabase` en esta carpeta y define `DB_PASSWORD` con la contraseña de PostgreSQL del proyecto RePiano (`jwtddxyufvpuzbjdrgxn`), sin comillas. El archivo y los respaldos están excluidos de Git.
 3. Selecciona **RePiano: Supabase** en Ejecutar y depurar. La tarea previa compila React y Java. También puedes ejecutar `npm --prefix frontend run build && ./scripts/run-supabase.sh` desde la terminal.
