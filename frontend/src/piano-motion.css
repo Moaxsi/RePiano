@@ -1,0 +1,105 @@
+.app .piano-scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  transform: none;
+  opacity: 1;
+  mask-image: none;
+  view-transition-name: none;
+}
+.app .footer {
+  background: transparent;
+  border: 0;
+  backdrop-filter: none;
+}
+.footer .journey, .footer .instrument, .footer .motion-toggle {
+  text-shadow: 0 1px 8px #000, 0 0 16px #000;
+}
+.content-choose .section-title, .content-about .section-title {
+  animation: piano-title-arrive 800ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.content-choose .description, .content-about .description {
+  animation: piano-copy-arrive 650ms 100ms both;
+}
+@keyframes piano-title-arrive {
+  from { opacity: 0; transform: translateY(26px); clip-path: inset(0 0 100%); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0); }
+}
+@keyframes piano-copy-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 900px) {
+  .app .piano-scene {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 390px;
+    order: 3;
+    margin-bottom: -45px;
+  }
+  .stage-library.song-selected .piano-scene { height: 360px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content-choose .section-title, .content-about .section-title,
+  .content-choose .description, .content-about .description { animation: none; }
+}
+.app .piano-scene { pointer-events: none; }
+.piano-interaction {
+  position: absolute;
+  left: 0;
+  top: 100px;
+  bottom: 64px;
+  width: 43%;
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.piano-interaction[data-dragging] { cursor: grabbing; }
+.piano-interaction[aria-disabled="true"] { cursor: default; pointer-events: none; }
+.piano-interaction:focus-visible { outline: 1px solid var(--iris); outline-offset: -6px; }
+@media (max-width: 900px) {
+  .piano-interaction { top: 0; bottom: 0; width: 43%; }
+}
+.word-mask { display: inline-block; overflow: clip; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
+.word-rise { display: inline-block; animation: word-rise 850ms cubic-bezier(.16,1,.3,1) both; }
+.hero-title .word-mask, .hero-title .word-rise, .library-title .word-mask, .library-title .word-rise { color: inherit; }
+.content-choose .section-title, .content-about .section-title { animation: none; }
+@keyframes word-rise { from { transform: translateY(115%) rotate(3deg); opacity: 0; } to { transform: translateY(0) rotate(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .word-rise { animation: none; } .piano-interaction { cursor: default; } }
+
+.hero-title > .reveal-words, .library-title > .reveal-words { color: var(--white); }
+
+/* Independent arrivals preserve button hover transforms and form focus. */
+@keyframes content-rise {
+  from { opacity: 0; translate: 0 36px; }
+  to { opacity: 1; translate: 0 0; }
+}
+:is(.content-library, .composer) :is(.eyebrow, .back-link, .library-actions > *, .library-toolbar > *, .search, .song-list > li, .artist, .detail-actions > *, .config-toolbar > *, .sub-tabs > button, .detail-values > div, .detail-notes, .form-steps > button, .form-grid > *, .item-toolbar > *, .composer-actions > *, .composer-submit-actions > *, .lyrics-editor > *, .save-review > *, .step-count, .duplicate-hint, .library-empty > *, .form-empty > *) {
+  animation: content-rise 720ms cubic-bezier(.16, 1, .3, 1) backwards;
+  animation-delay: var(--arrival-delay, 60ms);
+}
+:is(.form-grid, .form-steps, .sub-tabs, .detail-values, .library-actions, .detail-actions, .composer-submit-actions, .save-review) > :nth-child(2) { --arrival-delay: 105ms; }
+:is(.form-grid, .form-steps, .sub-tabs, .detail-values, .save-review) > :nth-child(3) { --arrival-delay: 150ms; }
+:is(.form-grid, .form-steps, .sub-tabs, .detail-values, .save-review) > :nth-child(4) { --arrival-delay: 195ms; }
+:is(.form-grid, .form-steps, .sub-tabs, .detail-values) > :nth-child(n+5) { --arrival-delay: 240ms; }
+.repiano-select-menu { animation: content-rise 400ms cubic-bezier(.16, 1, .3, 1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.content-library, .composer) *, .repiano-select-menu { animation: none !important; }
+}
+
+.instrument-choices { margin-top: 24px; gap: 4px; }
+.instrument-choices .choice { min-height: 74px; padding: 12px 0; }
+.instrument-choices .choice-title { font-size: clamp(30px, 3vw, 46px); margin-bottom: 0; }
+.instrument-choices .choice-index { margin-top: 10px; }
+.instrument-choices .choice-title { transition: color 180ms ease; }
+.instrument-preview .choice-title, .instrument-preview > svg,
+.choice:focus-visible .choice-title, .choice:focus-visible > svg { color: #ac8bff; }
+.stage-home .piano-interaction { left: 49%; width: 51%; }
+@media (max-width: 900px) {
+  .stage-home .piano-interaction, .instrument-guitarra .piano-interaction { left: 0; width: 100%; }
+}

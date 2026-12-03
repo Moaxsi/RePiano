@@ -1,0 +1,69 @@
+.effect-knobs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px 24px; margin:28px 0; }
+.effect-control { display:flex; flex-direction:column; align-items:center; gap:12px; }
+.effect-control label { color:var(--silver); font-size:14px; }
+.effect-dial { width:82px; height:82px; padding:7px; border:1px solid var(--iris); border-radius:50%; touch-action:none; cursor:ns-resize; }
+.effect-dial > span { display:block; position:relative; width:100%; height:100%; border-radius:50%; background:#17131e; border:1px solid #524364; }
+.effect-dial i { position:absolute; top:8px; left:calc(50% - 1px); width:2px; height:18px; background:var(--saffron); border-radius:2px; }
+.effect-dial:focus-visible { outline:2px solid var(--saffron); outline-offset:5px; }
+.effect-control input { width:76px; min-height:44px; text-align:center; background:transparent; border:1px solid #524364; border-radius:8px; color:var(--white); font:inherit; font-variant-numeric:tabular-nums; }
+.effect-control output { color:var(--saffron); font-variant-numeric:tabular-nums; }
+.guitar-effects:has(.effect-knobs:empty) .effect-knobs { display: none; }
+.effect-dial[role="img"] { cursor: default; touch-action: auto; }
+.guitar-faders { --fader-surface: #17131e; --fader-line: #524364; display: grid; grid-template-columns: repeat(var(--channels), minmax(0, 1fr)); gap: 24px; max-width: 700px; margin: 28px 0 20px; }
+.guitar-fader { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 10px; }
+.fader-category { font-size: 10px; letter-spacing: .12em; color: var(--ash); }
+.fader-name { color: var(--silver); font-size: 14px; }
+.has-master .master-fader { border-right: 1px solid var(--fader-line); padding-right: 24px; }
+.fader-slot { position: relative; width: 92px; height: 180px; margin-block: 6px; }
+.fader-scale { position: absolute; top: 5px; bottom: 5px; left: 0; display: flex; flex-direction: column; justify-content: space-between; color: var(--ash); font-size: 10px; font-variant-numeric: tabular-nums; }
+.fader-track { position: absolute; top: 12px; bottom: 12px; left: calc(50% - 4px); width: 8px; border-radius: 8px; background: #070609; border: 1px solid var(--fader-line); box-shadow: inset 0 1px 4px #000; }
+.fader-track::before { content: ''; position: absolute; inset: -1px -12px; background: repeating-linear-gradient(to top, var(--fader-line) 0 1px, transparent 1px 15.6px); opacity: .7; z-index: -1; }
+.fader-track i { position: absolute; bottom: 0; width: 100%; height: calc(var(--level) * 100%); background: var(--iris); border-radius: inherit; }
+.master-fader .fader-track i { background: var(--saffron); }
+.fader-thumb { position: absolute; bottom: calc(12px + var(--level) * 156px); left: 50%; transform: translate(-50%, 50%); width: 48px; height: 27px; border-radius: 5px; background: linear-gradient(#e0d8ed, #b8accb 45%, #6c5c83 46%, #baafcc 54%, #d3c9e1); border: 1px solid #e7e0f1; box-shadow: 0 3px 8px #000a; pointer-events: none; }
+.fader-thumb i { position: absolute; top: calc(50% - 1px); left: 6px; right: 6px; height: 2px; background: #21192d; }
+.fader-range { position: absolute; top: 0; left: calc(50% - 24px); width: 48px; height: 180px; margin: 0; opacity: 0; writing-mode: vertical-lr; direction: rtl; cursor: ns-resize; touch-action: none; }
+.fader-slot:has(.fader-range:focus-visible) { outline: 2px solid var(--saffron); outline-offset: 6px; border-radius: 8px; }
+.fader-number { width: 76px; min-height: 44px; text-align: center; background: transparent; border: 1px solid var(--fader-line); border-radius: 8px; color: var(--white); font: inherit; font-variant-numeric: tabular-nums; }
+.fader-number:focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; }
+.fader-output { color: var(--saffron); font-variant-numeric: tabular-nums; }
+.guitar-review>h2 { margin-block: 24px 16px; font-size: 18px; font-weight: 400; }
+.composer.composer-guitar .form-steps { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.song-sound { container-type: inline-size; margin-top: 20px; }
+.guitar-detail.has-material .song-overview { min-height: calc(100dvh - 160px); }
+.song-sound-grid { display: grid; gap: 20px; }
+.song-sound-group { min-width: 0; }
+.song-sound-group h2 { margin: 0 0 12px; color: var(--silver); font-size: 13px; font-weight: 400; }
+.song-sound .effect-knobs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.song-sound .effect-control { gap: 8px; }
+.song-sound .effect-control label,
+.song-sound .fader-name { font-size: 12px; }
+.song-sound .effect-dial { box-sizing: border-box; width: min(56px, 100%); height: auto; aspect-ratio: 1; padding: 5px; }
+.song-sound .effect-dial i { top: 5px; height: 12px; }
+.song-sound output { font-size: 13px; }
+.song-sound .guitar-faders { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.song-sound .guitar-fader { gap: 8px; }
+.song-sound .fader-category { display: none; }
+.song-sound .master-fader { border: 0; border-radius: 0; padding: 0; }
+.song-sound .fader-slot { width: min(56px, 100%); height: 100px; margin: 0; }
+.song-sound .fader-thumb { width: 32px; height: 20px; bottom: calc(12px + var(--level) * 76px); }
+.song-sound .fader-scale { font-size: 9px; }
+@container (min-width: 400px) {
+  .song-sound-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .stage-library .main:has(.guitar-detail.is-song) { padding-top: 38px; }
+  .guitar-detail.is-song .eyebrow { margin-bottom: 6px; }
+  .guitar-detail.is-song .artist { margin-block: 6px; }
+  .guitar-detail.is-song .detail-actions { margin-bottom: 8px; }
+  .guitar-detail.is-song .detail-pane { margin-top: 12px; }
+  .song-sound { margin-top: 12px; }
+  .song-sound .fader-slot { height: 80px; }
+  .song-sound .fader-thumb { bottom: calc(12px + var(--level) * 56px); }
+}
+@media (max-width: 600px) {
+  .guitar-faders { gap: 24px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guitar-faders .master-fader { border: 1px solid var(--fader-line); padding: 12px 0; border-radius: 12px; }
+  .composer.composer-guitar .form-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media(max-width:600px) { .effect-knobs { grid-template-columns:repeat(2,minmax(0,1fr)); } }

@@ -1,0 +1,72 @@
+.chord-editor,.chord-collection{--chord-purple:#8052ff;--chord-ink:#c6b2ff;--chord-border:#302b3b;min-width:0}
+.chord-section-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-bottom:24px}.chord-section-title h2{font-size:22px;font-weight:400;margin:8px 0 12px}.chord-section-title p,.chord-section-title>span{font-size:13px;color:var(--silver);line-height:1.5;margin:0}.chord-section-title .eyebrow{color:var(--gold,#ffb829);font-size:11px;letter-spacing:.1em}
+.chord-editor button,.chord-collection button{font:inherit;font-size:13px;cursor:pointer}.chord-editor button:disabled{opacity:.4;cursor:not-allowed}.chord-editor button:focus-visible,.chord-collection button:focus-visible{outline:2px solid #ffb829;outline-offset:3px}.chord-editor button:not(.chord-key),.chord-collection button{min-height:44px;border:0;border-radius:8px;padding:10px 12px;background:transparent;color:var(--silver)}.chord-editor button.chord-primary{background:var(--chord-purple);border-color:var(--chord-purple);color:#fff}.chord-workbench{padding:28px;border:1px solid #51416e;border-radius:20px;background:#0e0b14;margin-bottom:24px}.chord-result{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}.chord-result h3{font-size:32px;font-weight:400;margin:8px 0;color:var(--chord-ink)}.chord-result p{color:var(--silver);margin:0;font-size:13px}.chord-result .eyebrow{font-size:10px;letter-spacing:.1em}.chord-keyboard{height:226px;position:relative;border-radius:7px;background:#121016;isolation:isolate}.chord-key{position:absolute;top:0;border:1px solid #1c1823;border-radius:0 0 5px 5px;transform-origin:top;transition:background-color .12s ease;box-sizing:border-box}.chord-key.white{height:100%;background:#eeeaf5;color:#494052;z-index:1}.chord-key.black{height:63%;background:#201c29;color:#c6bed4;z-index:2;box-shadow:0 4px 0 #09070c}.chord-key.selected{background:var(--chord-purple);color:#fff}.chord-key.black.selected{background:#6735d7;box-shadow:0 4px 0 #3a1b80}.chord-key span{position:absolute;bottom:12px;left:0;width:100%;font-size:10px;text-align:center}.chord-key i{position:absolute;width:5px;height:5px;background:currentColor;border-radius:50%;bottom:32px;left:calc(50% - 2.5px)}.chord-keyboard:not(.interactive){height:100px;pointer-events:none}.chord-keyboard:not(.interactive) i{bottom:12px;color:#fff}.chord-keyboard-scroll{overflow-x:auto;padding:4px 3px 8px}.chord-keyboard.interactive{min-width:660px}.chord-range{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ash);margin:12px 0 24px}.chord-range span:nth-child(2){text-align:center}.chord-workbench-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.chord-workbench-actions .chord-primary{margin-left:auto}.chord-alternatives{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--silver)}.chord-alternatives button[aria-pressed=true]{border-color:var(--chord-purple);color:var(--chord-ink)}.chord-custom{width:min(100%,340px);display:grid;gap:12px;color:var(--silver);font-size:14px}.chord-custom input{padding:12px;background:#18131f;border:1px solid #51416e;border-radius:8px;color:#fff;font:inherit;max-width:100%;min-width:0}.chord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px}.chord-card{min-width:0;padding:22px;border:1px solid var(--chord-border);border-radius:16px;background:#0c0a10}.chord-card-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.chord-card h3{font-size:22px;font-weight:500;margin:0;color:var(--chord-ink);overflow-wrap:anywhere}.chord-card button{font-size:12px}.chord-note-list{font-size:12px;color:var(--silver);line-height:1.6;overflow-wrap:anywhere;margin:16px 0 0}.chord-card-actions{display:flex;gap:8px;margin-top:16px}.chord-empty{border:1px dashed var(--chord-border);border-radius:16px;padding:36px;color:var(--ash);line-height:1.5}.chord-notice:empty{display:none}.chord-notice{color:var(--chord-ink);font-size:13px;min-height:1em}.chord-collection{margin-top:32px}.form-steps{grid-template-columns:repeat(8,minmax(0,1fr))}@media(max-width:600px){.chord-workbench{padding:16px}.chord-workbench-actions .chord-primary{margin-left:0}.chord-range{font-size:11px}.form-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){.chord-key{transition:none}::view-transition-group(*){animation-duration:.01ms!important}}
+.composer .form-steps{grid-template-columns:repeat(8,minmax(0,1fr))}.chord-keyboard.interactive{min-width:540px}@media(max-width:600px){.composer .form-steps{grid-template-columns:repeat(4,minmax(0,1fr))}.chord-keyboard.interactive{min-width:660px}}
+.song-notes-editor { display: grid; gap: 36px; padding: 20px 0 32px; }
+.chord-help { color: var(--silver); font-size: 13px; line-height: 1.5; }
+.chord-custom input:focus-visible { outline: 2px solid var(--chord-purple); outline-offset: 3px; }
+.composer-topbar { flex-shrink: 0; position: relative; background: transparent; padding: 12px 0 0; }
+.composer .composer-heading h1 { font-size: 32px; margin: 0; }
+.composer .composer-heading .eyebrow { display: block; font-size: 10px; margin: 0 0 8px; }
+.composer .form-steps { margin: 16px 0 0; }
+.composer .form-steps button { min-height: 44px; }
+.composer-notes .field textarea { min-height: 80px; }
+.composer.composer-notes .form-body { padding-top: 12px; }
+@media (min-width: 901px) {
+  .composer-notes .chord-workbench { padding: 24px 28px; }
+  .composer.composer-notes .form-body { scrollbar-width: none; padding-right: 14px; margin-right: -14px; }
+  .composer.composer-notes .form-body::-webkit-scrollbar { display: none; width: 0; }
+  .composer.composer-notes .form-body::-webkit-scrollbar-thumb { background: #51416e; border-radius: 8px; }
+}
+@media (max-width: 900px) {
+  .app.stage-compose { overflow: clip; }
+  .chord-workbench { scroll-margin-top: 200px; }
+  .composer-topbar { padding-top: 14px; margin-bottom: 12px; }
+  .composer .composer-heading h1 { font-size: 28px; }
+  .song-notes-editor { gap: 28px; padding-top: 8px; }
+}
+@media (max-width: 600px) {
+  .chord-result { gap: 20px; }
+  .chord-custom { width: 100%; }
+  .chord-custom input { font-size: 16px; }
+  .chord-keyboard.interactive { height: 204px; }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .composer-notes .composer-topbar { padding-top: 6px; }
+  .composer-notes .composer-heading h1 { font-size: 26px; }
+  .composer-notes .composer-heading .eyebrow { margin-bottom: 5px; }
+  .composer-notes .form-steps { margin-top: 8px; }
+  .composer-notes .form-steps button { min-height: 38px; }
+  .composer-notes .chord-workbench { padding: 18px 24px; }
+  .composer-notes .chord-result { margin-bottom: 12px; }
+  .composer-notes .chord-result h3 { font-size: 28px; margin: 4px 0; }
+  .composer-notes .chord-keyboard.interactive { height: 162px; }
+  .composer-notes .chord-range { margin: 6px 0 12px; }
+  .composer-notes .chord-workbench-actions { margin-top: 12px; }
+}
+
+.composer-scroll { min-height: 0; }
+.composer .composer-scroll .form-body { overflow: visible; flex: none; margin: 0; padding: 20px 3px 28px; }
+.composer .chord-result h3 { font-size: 26px; line-height: 1.2; }
+.chord-editor button:not(.chord-key):not(.chord-primary):hover,
+.chord-collection button:hover { color: white; background: #ffffff08; }
+.chord-editor button:not(.chord-key):not(.chord-primary):active,
+.chord-collection button:active { background: #ffffff10; }
+.chord-editor .chord-primary { border-radius: 10px; }
+.chord-alternatives button[aria-pressed=true] { background: #8052ff1a; color: var(--chord-ink); }
+@media (min-width: 901px) {
+  .composer .composer-scroll { flex: 1; overflow-y: auto; scrollbar-width: none; scrollbar-color: #51416e transparent; padding-right: 12px; margin-right: -12px; }
+  .stage-compose:has(.composer-scrolled) .page-back { opacity: 0; pointer-events: none; }
+  .stage-compose .page-back { transition: opacity .16s ease; }
+  .composer .chord-custom { width: min(100%, 240px); gap: 8px; font-size: 12px; }
+  .composer .chord-workbench { padding: 22px; }
+  .composer .chord-result { gap: 20px; margin-bottom: 20px; }
+}
+@media (max-width: 900px) {
+  .chord-workbench { scroll-margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-compose .page-back { transition: none; }
+}
+
+.composer .composer-scroll::-webkit-scrollbar { display: none; }

@@ -1,0 +1,244 @@
+.lyrics-text {
+  max-width: 65ch;
+  margin: 0;
+  font-size: clamp(15px, 1.12vw, 17px);
+  line-height: 1.65;
+  color: var(--silver);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.lyrics-line { min-height: 1.65em; white-space: break-spaces; }
+.lyrics-line.has-chords { margin-top: 0.55em; }
+.lyrics-word { display: inline-flex; flex-wrap: wrap; max-width: 100%; vertical-align: bottom; align-items: flex-end; }
+.lyrics-syllable { display: inline-grid; vertical-align: bottom; max-width: 100%; }
+.lyrics-syllable-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lyrics-chord {
+  min-height: 1.35em;
+  color: var(--saffron);
+  font-size: 0.85em;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lyrics-chord:not(:empty) { padding-right: 0.2em; }
+.song-lyrics { padding-bottom: 100px; scroll-margin-top: 24px; }
+.lyrics-speed-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lyrics-editor { display: grid; gap: 20px; }
+.composer .lyrics-editor textarea {
+  height: clamp(180px, 26vh, 320px);
+  min-height: 180px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.65;
+  padding: 14px 16px;
+}
+.lyrics-editor .field { gap: 10px; }
+.lyrics-editor code { font: inherit; color: var(--saffron); }
+.lyrics-preview { border-top: 1px solid var(--line); padding-top: 20px; }
+.lyrics-preview-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.lyrics-preview-heading h2 { font-size: 13px; font-weight: 500; }
+.lyrics-preview-heading span { color: var(--ash); font-size: 12px; }
+.lyrics-controls-position {
+  position: fixed;
+  z-index: 50;
+  left: calc(49% + var(--gutter) * 0.02);
+  right: var(--gutter);
+  bottom: 64px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.lyrics-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 7px 14px 7px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--void);
+  box-shadow: 0 8px 32px #0009;
+  pointer-events: auto;
+}
+.lyrics-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 132px;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--iris);
+  border-radius: 999px;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 160ms ease;
+}
+.lyrics-play:hover { background: #916aff; }
+.lyrics-play[aria-pressed="true"] { background: #6840d5; }
+.lyrics-speed { display: flex; align-items: center; gap: 10px; color: var(--ash); font-size: 11px; }
+.lyrics-speed select {
+  min-height: 44px;
+  width: 72px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--void);
+  color: var(--white);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.lyrics-controls :focus-visible { outline: 2px solid var(--saffron); outline-offset: -2px; }
+.song-selected .content { scroll-padding-bottom: 110px; }
+@media (max-width: 900px) {
+  .lyrics-text { font-size: 16px; }
+  .lyrics-controls-position { left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
+  .lyrics-controls { gap: 12px; }
+  .lyrics-speed { gap: 6px; }
+  .song-lyrics { padding-bottom: 110px; }
+  html:has(.song-lyrics) { scroll-padding-bottom: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lyrics-play { transition: none; }
+}
+
+/* Compact chord reference alongside the full lyric sheet. */
+.lyrics-layout { min-width: 0; }
+.lyrics-layout > .lyrics-text { min-width: 0; }
+.lyrics-sheet { min-width: 0; }
+.strumming-pattern { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 28px; padding: 14px 0 18px; border-bottom: 1px solid var(--line); }
+.strumming-label { color: var(--silver); font-size: 13px; }
+.strumming-strokes { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-width: 0; max-width: 100%; }
+.strumming-stroke { display: grid; justify-items: center; gap: 3px; color: var(--saffron); min-width: 20px; font-size: 12px; line-height: 1.2; font-weight: 600; }
+.strumming-stroke.is-up { color: #c6b2ff; }
+.strumming-separator { color: var(--ash); min-width: 7px; }
+.strumming-legend { color: var(--ash); font-size: 12px; }
+.strumming-editor { display: grid; gap: 8px; }
+.strumming-editor .field-help { margin: 0; }
+.strumming-editor input { letter-spacing: .08em; text-transform: uppercase; }
+.strumming-editor .strumming-pattern { margin-bottom: 0; border-bottom: 0; }
+.lyrics-chord-guide { min-width: 0; margin-top: 32px; }
+.lyrics-chord-guide::-webkit-scrollbar { display: none; }
+.lyrics-chord-guide:focus-visible { outline: 2px solid var(--iris); outline-offset: 4px; }
+.lyrics-chord-guide .chord-collection { margin-top: 0; }
+.lyrics-chord-guide .chord-section-title { display: none; }
+.lyrics-chord-guide .chord-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.lyrics-chord-guide .chord-card { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.lyrics-chord-guide .chord-card-title { gap: 8px; margin-bottom: 8px; min-height: 32px; }
+.lyrics-chord-guide .chord-card h3 { font-size: 18px; line-height: 1.3; }
+.lyrics-chord-guide .chord-card button { padding: 4px 6px; min-height: 32px; font-size: 12px; }
+.lyrics-chord-guide .chord-keyboard:not(.interactive) { height: 64px; }
+.lyrics-chord-guide .chord-key { border-radius: 0 0 3px 3px; }
+.lyrics-chord-guide .chord-key.black { box-shadow: 0 2px 0 #09070c; }
+.lyrics-chord-guide .chord-key.black.selected { box-shadow: 0 2px 0 #3a1b80; }
+.lyrics-chord-guide .chord-keyboard i { width: 4px; height: 4px; left: calc(50% - 2px); bottom: 8px; }
+.lyrics-chord-guide .chord-note-list { margin-top: 10px; font-size: 12px; line-height: 1.5; }
+.lyrics-chord-guide .chord-note-list { display: none; }
+.lyrics-chord-guide .chord-grid { gap: 16px; }
+.lyrics-chord-guide .chord-card-title { min-height: 24px; margin-bottom: 4px; }
+.lyrics-chord-guide .chord-card h3 { font-size: 16px; }
+.lyrics-chord-guide .chord-card-title button { min-height: 24px; font-size: 11px; padding: 0 4px; }
+.lyrics-chord-guide .guitar-diagram.is-preview { width: min(128px, calc(100% - 36px)); max-width: none; padding: 0 18px; box-sizing: content-box; }
+.lyrics-chord-guide .guitar-neck { height: auto; aspect-ratio: 128 / 138; }
+.lyrics-chord-guide .guitar-string-heads { margin-bottom: 4px; }
+.lyrics-chord-guide .guitar-string-state { height: 18px; font-size: 16px; }
+.lyrics-chord-guide .guitar-tuning { padding-top: 5px; font-size: 10px; }
+.lyrics-chord-guide .guitar-fret-number { font-size: 10px; }
+.lyrics-chord-guide .guitar-dot { width: 13px; height: 13px; }
+.lyrics-chord-guide .guitar-barre { height: 13px; }
+.lyrics-chord-guide .guitar-barre::before,
+.lyrics-chord-guide .guitar-barre::after { width: 13px; height: 13px; }
+.lyrics-chord-guide .guitar-barre::before { left: -6.5px; }
+.lyrics-chord-guide .guitar-barre::after { right: -6.5px; }
+.lyrics-chord-guide .guitar-capo { height: 6px; top: -3px; }
+.lyrics-chord-guide .guitar-capo span { font-size: 10px; top: -2px; }
+.lyrics-chord-guide .chord-card.is-reorderable { position: relative; cursor: grab; touch-action: none; user-select: none; border-radius: 8px; }
+.lyrics-chord-guide .chord-card.is-dragging { cursor: grabbing; }
+.lyrics-chord-guide .chord-card.is-dragging::after { content: ''; position: absolute; inset: -6px; border: 1px solid var(--iris); border-radius: 12px; pointer-events: none; }
+.lyrics-chord-guide .chord-card:focus-visible { outline: 2px solid var(--saffron); outline-offset: 4px; }
+.chord-order-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.lyrics-chord-guide .chord-order-actions button { display: grid; place-items: center; width: 32px; min-height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 6px; transition: background-color 150ms ease, border-color 150ms ease; }
+.lyrics-chord-guide .chord-order-actions button:hover:not(:disabled) { background: #8052ff24; border-color: #8052ff80; }
+.lyrics-chord-guide .chord-order-actions button:active:not(:disabled) { background: #8052ff40; }
+.lyrics-chord-guide .chord-card button:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+.chord-order-actions button:disabled { opacity: .4; cursor: default; }
+.chord-order-reset { min-height: 24px; color: var(--silver); font-size: 11px; }
+.chord-order-toolbar { display: flex; align-items: start; min-height: 28px; }
+.chord-order-reset:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+.guitar-detail { max-height: none; }
+.guitar-detail .detail-pane { max-height: none; overflow: visible; }
+@media (min-width: 901px) {
+  .song-selected .content:has(.guitar-detail) { height: 100%; }
+}
+@media (min-width: 1100px) {
+  .stage-library.song-selected .main { max-width: none; padding-right: 20px; }
+  .lyrics-layout.has-chord-guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(190px, 16vw, 240px);
+    gap: clamp(20px, 2vw, 32px);
+    align-items: start;
+  }
+  .lyrics-chord-guide {
+    position: sticky;
+    top: 12px;
+    margin-top: 0;
+    max-height: max(180px, calc(100dvh - 310px));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+    padding: 4px;
+    margin: -4px;
+  }
+}
+@media (max-width: 1099px) {
+  .lyrics-chord-guide { max-width: 320px; }
+  .lyrics-chord-guide .chord-card button { min-height: 44px; }
+  .lyrics-chord-guide .chord-order-actions button { width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .lyrics-chord-guide .chord-order-actions button { transition: none; } }
+@media (min-width: 1100px) {
+  .guitar-lyrics:not(.is-in-view) .lyrics-chord-guide { visibility: hidden; pointer-events: none; }
+  .guitar-lyrics .lyrics-chord-guide {
+    position: fixed;
+    top: 104px;
+    bottom: 56px;
+    right: 20px;
+    width: clamp(190px, 16vw, 240px);
+    max-height: none;
+    margin: 0;
+    padding: 8px;
+    z-index: 15;
+  }
+  .guitar-lyrics .lyrics-chord-guide .chord-card { padding-right: 36px; }
+  .guitar-lyrics .lyrics-chord-guide .chord-grid { gap: 12px; }
+  .guitar-lyrics .lyrics-chord-guide .guitar-diagram.is-preview { width: min(104px, calc(100% - 36px)); }
+  .guitar-lyrics .lyrics-chord-guide .chord-order-actions { position: absolute; right: 0; bottom: 0; flex-direction: column; }
+}
+@media (max-width: 1099px) {
+  .guitar-lyrics .lyrics-chord-guide { max-height: min(70dvh, 680px); overflow-y: auto; overscroll-behavior-y: contain; }
+}
+
+/* Reading layout only. Keep the Solo editor's saved line layout untouched. */
+.song-lyrics .is-lyrics-tab .guitar-tab-staff { --tab-row-height: 28px; }
+.song-lyrics .is-lyrics-tab .guitar-tab-cell { height: 28px; }
+.song-lyrics .is-lyrics-tab .guitar-tab-note { font-size: 16px; }
+.song-lyrics .is-lyrics-tab .solo-score-rows { gap: 20px; }
+.song-lyrics .is-lyrics-tab .solo-score-row { scroll-margin-top: 112px; }
+.song-lyrics .is-lyrics-tab .solo-transport {
+  position: sticky; top: 8px; z-index: 12; min-height: 44px;
+  width: max-content; max-width: 100%; padding: 0; background: transparent; margin-bottom: 8px;
+  pointer-events: none;
+}
+.lyrics-top-anchor { position: fixed; top: clamp(76px, 10vh, 100px); left: 74%; transform: translateX(-50%); z-index: 20; display: flex; justify-content: center; pointer-events: none; }
+.lyrics-back-top { pointer-events: auto; min-height: 44px; padding: 10px 18px; border: 1px solid var(--iris); border-radius: 24px; background: var(--void); color: var(--white); box-shadow: 0 4px 16px #0008; }
+.lyrics-back-top:focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; }
+.song-lyrics .is-lyrics-tab .solo-transport button { pointer-events: auto; background: var(--void); }
+.song-lyrics .is-lyrics-tab .solo-transport .solo-play { background: #1b1230; }
+.song-lyrics .solo-reading-timing { margin: 0 0 12px; }
+@media (max-width: 900px) {
+  .lyrics-top-anchor { left: 50%; top: 76px; }
+}

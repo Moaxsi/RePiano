@@ -1,0 +1,8 @@
+.repiano-dialog { width: min(440px, calc(100% - 32px)); margin: auto; padding: 24px; border: 1px solid #62596f; border-radius: 12px; background: #141019; color: #f4f0fa; box-shadow: 0 24px 80px #0009; }
+.repiano-dialog::backdrop { background: #0009; }
+.repiano-dialog h2 { font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.repiano-dialog p { margin-top: 12px; color: #c8bfd4; font-size: 15px; line-height: 1.5; }
+.repiano-dialog-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.repiano-dialog button { min-height: 44px; padding: 10px 18px; border: 1px solid #62596f; border-radius: 7px; cursor: pointer; }
+.repiano-dialog .dialog-confirm { background: #8052ff; border-color: #8052ff; color: white; }
+.repiano-dialog button:focus-visible { outline: 2px solid #edc66d; outline-offset: 3px; }

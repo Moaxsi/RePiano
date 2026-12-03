@@ -1,0 +1,1 @@
+{"version":"2.0.0","tasks":[{"label":"RePiano: preparar","type":"shell","command":"npm --prefix frontend run build && ./mvnw -q compile","options":{"cwd":"${workspaceFolder}"},"problemMatcher":[]},{"label":"RePiano: iniciar","type":"shell","command":"./scripts/run-supabase.sh","options":{"cwd":"${workspaceFolder}"},"dependsOn":"RePiano: preparar","problemMatcher":[]}]}

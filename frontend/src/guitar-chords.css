@@ -1,0 +1,96 @@
+.guitar-diagram { --guitar-line: #787080; --guitar-string: #d4cddd; --guitar-dot: var(--chord-purple, #8052ff); width: 300px; max-width: 100%; margin: 0 auto; padding: 0 18px; box-sizing: content-box; }
+.guitar-string-heads, .guitar-tuning { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; }
+.guitar-string-heads { margin-bottom: 8px; }
+.guitar-string-state { display: grid; place-items: center; height: 44px; color: var(--silver); font-size: 28px; line-height: 1; }
+.chord-editor .guitar-string-state { padding: 0; font-size: 28px; }
+.guitar-neck { position: relative; height: 300px; isolation: isolate; }
+.guitar-neck-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.guitar-wire { stroke: var(--guitar-string); }
+.guitar-fret-line { stroke: var(--guitar-line); stroke-width: 3; }
+.guitar-nut { stroke: var(--guitar-string); stroke-width: 8; }
+.guitar-inlay { fill: #62576f; }
+.guitar-fret-number { position: absolute; right: calc(100% + 2px); transform: translateY(-50%); font-size: 11px; color: var(--silver); font-variant-numeric: tabular-nums; }
+.guitar-fret-targets { display: grid; position: absolute; inset: 0; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr); }
+.chord-editor .guitar-fret-target, .guitar-fret-target { display: grid; place-items: center; min-width: 0; padding: 0; background: transparent; border-radius: 5px; touch-action: manipulation; }
+.guitar-dot { display: block; width: 29px; height: 29px; border-radius: 50%; background: var(--guitar-dot); box-shadow: 0 0 0 2px #c6b2ff30; pointer-events: none; }
+.guitar-barre { position: absolute; height: 29px; transform: translateY(-50%); background: var(--guitar-dot); pointer-events: none; z-index: 2; }
+.guitar-barre::before, .guitar-barre::after { content: ''; position: absolute; width: 29px; height: 29px; border-radius: 50%; background: inherit; top: 0; }
+.guitar-barre::before { left: -14.5px; }.guitar-barre::after { right: -14.5px; }
+.guitar-capo { position: absolute; left: 4%; right: 4%; top: -5px; height: 15px; background: var(--guitar-dot); border: 1px solid #c6b2ff; border-radius: 4px; pointer-events: none; z-index: 3; }
+.guitar-capo span { position: absolute; right: calc(100% + 9px); top: -4px; color: var(--chord-ink, #c6b2ff); font-size: 16px; font-weight: 600; }
+.guitar-tuning { padding-top: 12px; font-size: 12px; color: var(--silver); }
+.guitar-diagram-help, .guitar-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.guitar-workbench { display: grid; grid-template-columns: 336px minmax(0, 1fr); gap: 28px; align-items: stretch; }
+.guitar-board-column { min-width: 0; }
+.guitar-board-caption { color: var(--silver); font-size: 11px; line-height: 1.5; text-align: center; margin: 12px 0 0; }
+.guitar-control-column { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.guitar-result-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.guitar-result-heading .eyebrow { color: var(--gold, #ffb829); font-size: 10px; letter-spacing: .08em; }
+.guitar-result-heading h2 { margin: 6px 0 0; color: var(--chord-ink); font-size: 30px; line-height: 1.15; font-weight: 400; overflow-wrap: anywhere; }
+.guitar-panel-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border: 1px solid var(--chord-border); border-radius: 10px; }
+.chord-editor .guitar-panel-tabs button { min-height: 38px; padding: 8px; }
+.chord-editor .guitar-panel-tabs button[aria-pressed=true] { background: #8052ff20; color: var(--chord-ink); }
+.guitar-panel-tabs span { margin-left: 6px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.guitar-panel-content { flex: 1; min-height: 0; }
+.guitar-settings-panel { display: grid; gap: 10px; }
+.guitar-workbench .chord-custom { width: 100%; gap: 6px; font-size: 12px; }
+.guitar-workbench .chord-custom input, .guitar-number-fields input, .guitar-reading select, .guitar-shape-search input { box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #51416e; border-radius: 8px; background: #18131f; color: var(--white); font: inherit; font-size: 14px; }
+.guitar-number-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.guitar-number-fields label, .guitar-reading { display: grid; gap: 6px; color: var(--silver); font-size: 12px; }
+.guitar-number-fields input { font-variant-numeric: tabular-nums; }
+.guitar-view-field { position: relative; }.guitar-view-field input { padding-right: 44px; }
+.chord-editor .guitar-view-reset { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; padding: 0; }
+.guitar-control-column>.guitar-reading { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.guitar-workbench input:focus-visible, .guitar-workbench select:focus-visible { outline: 2px solid var(--chord-ink); outline-offset: 3px; }
+.guitar-inline-help, .guitar-sounding-notes { color: var(--silver); font-size: 12px; line-height: 1.5; margin: 0; }
+.guitar-sounding-notes { color: var(--chord-ink); overflow-wrap: anywhere; }
+.guitar-control-column .chord-workbench-actions { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 6px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--chord-border); }
+.guitar-control-column .chord-workbench-actions .chord-primary { margin: 0; }
+.guitar-library-panel { display: grid; gap: 8px; }
+.guitar-shape-search { display: block; }
+.guitar-shape-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 58px; gap: 6px; min-height: 122px; }
+.chord-editor .guitar-shape-list button { display: grid; text-align: left; gap: 3px; padding: 8px 10px; border: 1px solid var(--chord-border); }
+.guitar-shape-list strong { font-size: 16px; font-weight: 500; color: var(--chord-ink); }
+.guitar-shape-list span { font-size: 11px; white-space: nowrap; }
+.guitar-library-pagination { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: var(--silver); font-size: 12px; }
+.guitar-library-pagination span { font-variant-numeric: tabular-nums; }
+.chord-editor .guitar-library-pagination button { min-height: 32px; padding: 4px 8px; font-size: 12px; }
+.guitar-chord-editor.is-open>.chord-section-title, .guitar-chord-editor.is-open>.guitar-saved { display: none; }
+.guitar-diagram.is-preview { width: 210px; padding: 0 20px; }
+.is-preview .guitar-neck { height: 210px; }.is-preview .guitar-string-heads { margin-bottom: 8px; }
+.is-preview .guitar-dot { width: 22px; height: 22px; }.is-preview .guitar-barre { height: 22px; }
+.is-preview .guitar-barre::before,.is-preview .guitar-barre::after { width: 22px; height: 22px; }
+.is-preview .guitar-barre::before { left: -11px; }.is-preview .guitar-barre::after { right: -11px; }
+.guitar-card .guitar-capo { height: 12px; }
+.guitar-card .guitar-string-state { height: 30px; font-size: 24px; }
+.guitar-card .guitar-tuning { padding-top: 10px; }
+.composer-guitar-chord .composer-topbar, .composer-guitar-chord .song-notes-editor>.field { display: none; }
+.composer-guitar-chord .song-notes-editor { display: block; padding: 0; }
+@media (min-width: 901px) {
+  .composer.composer-guitar-chord .composer-scroll { display: flex; align-items: safe center; overflow-y: auto; overflow-x: hidden; padding: 0; margin: 0; }
+  .composer.composer-guitar-chord .form-body { width: 100%; padding: 0; }
+  .composer.composer-guitar-chord .guitar-workbench { padding: 18px; margin: 0; }
+  .stage-compose:has(.composer-guitar-chord) .page-back { opacity: 0; pointer-events: none; }
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+  .stage-compose:has(.composer-guitar-chord) .content { margin-left: 28%; width: 72%; }
+  .guitar-workbench { gap: 16px; }
+}
+@media (max-width: 900px) {
+  .guitar-workbench { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .guitar-control-column { min-width: 0; }
+  .guitar-board-column { order: 2; }.guitar-control-column { display: contents; }
+  .guitar-result-heading { order: 0; }.guitar-panel-tabs { order: 1; }
+  .guitar-panel-content { order: 3; }.guitar-control-column>.chord-workbench-actions { order: 4; background: #0e0b14; border: 1px solid var(--chord-border); border-radius: 12px; padding: 8px; }
+  .guitar-control-column>.guitar-inline-help { order: 4; }
+  .guitar-control-column>.guitar-reading { order: 3; }
+}
+@media (max-width: 600px) {
+  .guitar-diagram { width: 264px; padding: 0 12px; }
+  .guitar-workbench { padding: 16px 8px; }
+  .guitar-neck { height: 300px; }
+  .guitar-result-heading, .guitar-panel-tabs, .guitar-panel-content { margin-inline: 8px; }
+  .guitar-board-caption { font-size: 10px; }
+  .guitar-workbench input, .guitar-workbench select { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .guitar-dot { transform: none !important; } }

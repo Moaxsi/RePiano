@@ -1,0 +1,7 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prueba del estudio de piano</title><div id="root"></div>
+<script type="module">
+import React from 'react'; import {createRoot} from 'react-dom/client';
+import PianoSolo from '../src/PianoSolo.jsx'; import '../src/styles.css';
+function Harness(){const [take,setTake]=React.useState({nombre:'Prueba',duracion:20000,canales:{},teclas:{},notas:[{tecla:60,canal:1,inicio:5000,fin:12000,velocidad:90},{tecla:64,canal:2,inicio:18000,fin:19000,velocidad:80}]});const transport=React.useRef();React.useEffect(()=>{window.qaSession=transport.current;window.qaTake=take;},[take]);return React.createElement('div',{style:{padding:16}},React.createElement(PianoSolo,{value:take,onChange:setTake,transportRef:transport}));}
+createRoot(document.getElementById('root')).render(React.createElement(React.StrictMode,null,React.createElement(Harness)));
+</script></html>

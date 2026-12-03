@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "type": "java",
+    "name": "RePiano: Supabase",
+    "request": "launch",
+    "mainClass": "com.ica.repiano.RepianoApplication",
+    "projectName": "repiano",
+    "cwd": "${workspaceFolder}",
+    "args": "--spring.profiles.active=supabase",
+    "console": "integratedTerminal",
+    "preLaunchTask": "RePiano: preparar"
+  }]
+}
