@@ -57,6 +57,20 @@
 	</dependencies>
 
 	<build>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+			</resource>
+			<resource>
+				<directory>scripts/audio</directory>
+				<targetPath>motor-local</targetPath>
+				<includes>
+					<include>motor_local.py</include>
+					<include>studio_live.py</include>
+					<include>studio_window.py</include>
+				</includes>
+			</resource>
+		</resources>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>

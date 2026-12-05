@@ -10,11 +10,12 @@ WORKDIR /build
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
 COPY src/ src/
+COPY scripts/audio/ scripts/audio/
 COPY --from=frontend /build/src/main/resources/static/ src/main/resources/static/
 RUN ./mvnw --batch-mode -DskipTests package
 
 FROM eclipse-temurin:21-jre-noble
-ARG INSTALL_AUDIO=true
+ARG INSTALL_AUDIO=false
 RUN if [ "$INSTALL_AUDIO" = true ]; then \
       apt-get update \
       && apt-get install -y --no-install-recommends libsndfile1 python3.12-venv \
@@ -25,7 +26,8 @@ WORKDIR /app
 ENV HF_HOME=/app/.cache/huggingface \
     PIP_NO_CACHE_DIR=1 \
     SPRING_PROFILES_ACTIVE=supabase \
-    SERVER_ADDRESS=0.0.0.0
+    SERVER_ADDRESS=0.0.0.0 \
+    REPIANO_LOCAL_AUDIO=false
 
 RUN useradd --create-home --shell /usr/sbin/nologin repiano \
     && chown repiano:repiano /app

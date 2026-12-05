@@ -4,7 +4,6 @@ Base para guardar configuraciones del Casio CT-S1000V por canción. Java 21, Mav
 
 ## Supabase y VS Code
 
-Supa: Moaxsi.56@
 
 1. Abre la raíz del repositorio en VS Code e instala las dependencias con `npm --prefix frontend ci`.
 2. Crea `.env.supabase` en esta carpeta y define `DB_PASSWORD` con la contraseña de PostgreSQL del proyecto RePiano (`jwtddxyufvpuzbjdrgxn`), sin comillas. El archivo y los respaldos están excluidos de Git.
@@ -18,6 +17,25 @@ Las siete tablas tienen RLS y el acceso de `anon` y `authenticated` está revoca
 Para una copia inicial, usa `python3 scripts/migrate-to-supabase.py` con PostgreSQL local disponible y `psql`, `pg_dump`, Python 3 y Node instalados. El script guarda respaldos privados, aplica las migraciones y verifica el contenido de cada tabla y las secuencias de la copia. Si el destino ya tiene datos distintos, detiene la importación de filas.
 
 [Guía oficial de Spring Boot con Supabase](https://supabase.com/docs/guides/getting-started/quickstarts/spring-boot).
+
+## Teclado de STUDIO en otro equipo
+
+### Probar en esta computadora
+
+Inicia una sola instancia de RePiano con el perfil Supabase. Usa **RePiano: Supabase** en VS Code o ejecuta `npm --prefix frontend run build && ./scripts/run-supabase.sh`. Abre [STUDIO en localhost](http://localhost:8080/#studio) y pulsa **PRESETS**. Si ya hay una instancia en el puerto 8080, ciérrala antes de arrancar la versión nueva.
+
+Instala Python 3.12, crea `.venv-audio` con `python3.12 -m venv .venv-audio` e instala `pedalboard==0.9.26` con el Python del entorno. En macOS/Linux esa ruta es `.venv-audio/bin/python`; en Windows, `.venv-audio\Scripts\python.exe`. El motor encuentra los instrumentos VST3 y, en macOS, Audio Units de la cuenta y del sistema. **Volver a detectar** actualiza la lista. Puedes añadir carpetas mediante `REPIANO_PLUGIN_PATHS` antes de abrir el motor, separadas por dos puntos en macOS/Linux o por punto y coma en Windows.
+
+### Usar la web de Render desde otra laptop
+
+1. Instala y activa los instrumentos AU o VST3 y sus bibliotecas en esa laptop. En Windows utiliza VST3.
+2. En Chrome, abre la web HTTPS de RePiano y entra a **STUDIO > PRESETS**. Pulsa **Descargar motor local** y extrae el ZIP.
+3. En la carpeta extraída, ejecuta `python3.12 motor_local.py --instalar https://tu-repiano.onrender.com` con la dirección exacta de tu despliegue. En Windows usa `py -3.12 motor_local.py --instalar https://tu-repiano.onrender.com`. Para abrirlo otras veces basta el Python del entorno `.venv-motor` y puedes omitir `--instalar`.
+4. Deja el motor abierto, pulsa **Conectar motor local** en RePiano y permite el acceso local en Chrome. Usa **Abrir editor** para ajustar el instrumento en su propia ventana.
+
+El motor escucha en `127.0.0.1:18765` y acepta órdenes únicamente del origen HTTPS elegido. El audio sale por el dispositivo de la laptop. **Guardar preset** envía a Supabase el nombre y formato del instrumento, los rangos, el volumen, el sustain y sus ajustes. El estado nativo se comprime y se limita a 96 KiB comprimidos por instrumento. Cuando pesa más, se guardan los parámetros que el plugin expone y RePiano lo indica. Los presets anteriores se pueden seguir abriendo. El sustain se activa con CC64, CC67, la barra espaciadora o el botón **Pedal**.
+
+Usa el runtime Docker en Render. El Dockerfile escucha en `PORT` y mantiene el perfil Supabase. Configura `DB_PASSWORD` en las variables privadas del servicio y aplica las migraciones de Supabase. El build web predeterminado prescinde de Python y de los modelos de transcripción y desactiva las rutas de plugins del servidor. La transcripción en el propio contenedor se puede habilitar en un build dedicado con `INSTALL_AUDIO=true`.
 
 ## Preparar PostgreSQL en pgAdmin 4
 

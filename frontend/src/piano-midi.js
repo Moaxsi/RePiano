@@ -25,7 +25,7 @@ function readTracks(buffer) {
   }
 }
 
-export function importPianoMidi(buffer, preserveSource = false) {
+export function importPianoMidi(buffer, preserveSource = false, includeTrack = false) {
   const { header, tracks } = readTracks(buffer);
   if (header.format === 2) throw new Error('Elige un MIDI de formato 0 o 1. El formato 2 contiene secuencias independientes.');
   if (![0, 1].includes(header.format) || (header.format === 0 && tracks.length !== 1)) throw invalidFile();
@@ -95,7 +95,7 @@ export function importPianoMidi(buffer, preserveSource = false) {
         if (event.type === 'noteOn') {
           if (++count > maxNotes) throw new Error('Elige un MIDI de hasta 100 000 notas.');
           if (!active.has(key)) active.set(key, { channel, notes: [], read: 0 });
-          active.get(key).notes.push({ tecla: noteNumber, canal: channel + 1, velocidad: velocity, inicio: at });
+          active.get(key).notes.push({ ...(includeTrack ? { pista: track } : {}), tecla: noteNumber, canal: channel + 1, velocidad: velocity, inicio: at });
         } else {
           const queue = active.get(key);
           if (queue) {

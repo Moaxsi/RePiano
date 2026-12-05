@@ -21,3 +21,7 @@ src/main/resources/static/
 !scripts/audio/preparar.sh
 !scripts/audio/piano_alta_resolucion.py
 !scripts/audio/transcribir.py
+
+!scripts/audio/motor_local.py
+!scripts/audio/studio_live.py
+!scripts/audio/studio_window.py

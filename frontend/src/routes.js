@@ -1,4 +1,5 @@
 export function parseRoute(rawHash) {
+  if (rawHash === "studio" || rawHash === "acerca") return { stage: "studio", instrument: "piano" };
   if (rawHash === "crear") return { stage: "create", instrument: "piano" };
   const project = rawHash.match(/^crear\/(piano|guitarra)(?:\/([a-zA-Z0-9-]+))?$/);
   if (project) return { stage: "project", instrument: project[1], projectId: project[2] };
@@ -21,9 +22,7 @@ export function parseRoute(rawHash) {
         stage:
           hash === "repertorio"
             ? "choose"
-            : hash === "acerca"
-              ? "about"
-              : "home",
+            : "home",
         category: "covers",
       };
 }

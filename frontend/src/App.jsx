@@ -1,5 +1,7 @@
 import RevealWords from "./RevealWords.jsx";
 import {
+  lazy,
+  Suspense,
   useEffect,
   useRef,
   useState,
@@ -14,6 +16,7 @@ import Library from "./Library.jsx";
 import SongComposer from "./SongComposer.jsx";
 import SongEditor from "./SongEditor.jsx";
 
+const Studio = lazy(() => import("./studio/Studio.jsx"));
 const readRoute = () => parseRoute(window.location.hash.slice(1));
 const spring = { type: "spring", stiffness: 110, damping: 24, mass: 1.1 };
 function Arrow({ back = false, diagonal = false }) {
@@ -178,17 +181,17 @@ export default function App() {
               if (stage === "create") setParticlePulse(pulse => pulse + 1);
               else navigate("crear");
             }}>Crear</button>
-          <button className="about-link" onClick={() => navigate("acerca")}>
-            Acerca de <Arrow diagonal />
+          <button className={stage === "studio" ? "active" : ""} aria-current={stage === "studio" ? "page" : undefined} onClick={() => navigate("studio")}>
+            STUDIO
           </button>
         </nav>
       </header>
-      {stage !== "project" && <div className="piano-scene" data-scene={selected ? "song" : stage === "library" ? category : stage}>
+      {!["project", "studio"].includes(stage) && <div className="piano-scene" data-scene={selected ? "song" : stage === "library" ? category : stage}>
         <Piano paused={paused} reduced={reduced} pulse={particlePulse} instrument={visibleInstrument} interactive={stage !== 'compose' || visibleInstrument !== 'piano'}
           scene={visibleInstrument === "guitarra" && stage === "compose" && guitarChordOpen ? "chord" : selected ? "song" : stage === "library" ? category : stage} />
       </div>}
       <main id="main" tabIndex={-1} ref={mainRef} className="main">
-        {stage !== "home" && (
+        {!["home", "studio"].includes(stage) && (
           <button
             className="back-link page-back"
             onClick={() => {
@@ -366,38 +369,14 @@ export default function App() {
                 }}
               />
             )}
-            {stage === "about" && (
-              <>
-                <p className="eyebrow">HECHO PARA VOLVER A TOCAR</p>
-                <h1 className="section-title" tabIndex={-1} data-focus-heading><RevealWords key={stage}>
-                  La memoria
-                  <br />
-                  de tu sonido.
-                </RevealWords></h1>
-                <p className="description">
-                  RePiano es tu biblioteca de configuraciones para el Casio
-                  CT-S1000V. Un lugar para recordar cómo suena cada canción: sus
-                  tonos, efectos, capas y ajustes de perillas.
-                </p>
-                <p className="description">
-                  Encuentra tu repertorio, consulta tus notas y dedica más
-                  tiempo a lo que importa: hacer música.
-                </p>
-                <button
-                  className="primary"
-                  onClick={() => navigate(instrumentRoute("repertorio"))}
-                >
-                  Explorar mi repertorio <Arrow />
-                </button>
-              </>
-            )}
+            {stage === "studio" && <Suspense fallback={<p role="status">Abriendo STUDIO…</p>}><Studio /></Suspense>}
           </motion.section>
         </AnimatePresence>
       </main>
-      {stage !== "project" && <footer className="footer">
+      {!["project", "studio"].includes(stage) && <footer className="footer">
         {stage !== "create" && <div className="journey" aria-label="Progreso">
           <span
-            className={stage === "home" || stage === "about" ? "current" : ""}
+            className={stage === "home" ? "current" : ""}
           >
             01 <span>Descubre</span>
           </span>
