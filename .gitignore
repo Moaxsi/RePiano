@@ -49,6 +49,7 @@ supabase/.temp/
 
 # Local files and generated output
 .DS_Store
+._*
 __pycache__/
 *.py[cod]
 *.class

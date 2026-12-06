@@ -19,6 +19,25 @@ y arranca Spring Boot con Supabase. Abre <http://localhost:8080/> cuando termine
 el inicio y deja la terminal abierta. Para detenerlo, pulsa Ctrl+C.
 En VS Code tambien puedes usar **RePiano: Supabase** o la tarea **RePiano: iniciar**.
 
+## Subir cambios desde Windows
+
+Trabaja desde la carpeta clonada de GitHub y en la rama `main`. Antes de editar,
+actualiza la copia con `git pull --ff-only`. Para publicar los cambios:
+
+```powershell
+git status
+git diff
+git add .
+git diff --cached
+git commit -m "Describe el cambio realizado"
+git push origin main
+```
+
+`git add .` prepara los archivos; el envío a GitHub ocurre con `git push`.
+Si Render está conectado a `main` con despliegue automático, ese envío inicia
+el despliegue. `.env.supabase`, los entornos de Python, `node_modules` y `target`
+se preparan en cada computadora y quedan excluidos de Git.
+
 ## Supabase y VS Code
 
 
