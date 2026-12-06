@@ -2,6 +2,42 @@
 
 Base para guardar configuraciones del Casio CT-S1000V por canción. Java 21, Maven, Spring Boot, JPA y PostgreSQL. Las clases están en `modelo` y sus repositorios en `repositorio`. Incluye una interfaz React con un piano de partículas, navegación animada y una API para guardar y consultar canciones con sus configuraciones completas.
 
+## Iniciar en Windows
+
+Abre la carpeta que contiene `pom.xml`, `frontend/` y `mvnw.cmd`.
+Necesitas Java 21 o superior, Node.js y `.env.supabase` en esa carpeta con
+`DB_PASSWORD` configurado (consulta `.env.supabase.example`).
+
+Desde PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\run-supabase.ps1
+```
+
+El script instala las dependencias de React si faltan, compila la interfaz y Java,
+y arranca Spring Boot con Supabase. Abre <http://localhost:8080/> cuando termine
+el inicio y deja la terminal abierta. Para detenerlo, pulsa Ctrl+C.
+En VS Code tambien puedes usar **RePiano: Supabase** o la tarea **RePiano: iniciar**.
+
+## Subir cambios desde Windows
+
+Trabaja desde la carpeta clonada de GitHub y en la rama `main`. Antes de editar,
+actualiza la copia con `git pull --ff-only`. Para publicar los cambios:
+
+```powershell
+git status
+git diff
+git add .
+git diff --cached
+git commit -m "Describe el cambio realizado"
+git push origin main
+```
+
+`git add .` prepara los archivos; el envío a GitHub ocurre con `git push`.
+Si Render está conectado a `main` con despliegue automático, ese envío inicia
+el despliegue. `.env.supabase`, los entornos de Python, `node_modules` y `target`
+se preparan en cada computadora y quedan excluidos de Git.
+
 ## Supabase y VS Code
 
 
@@ -21,6 +57,17 @@ Para una copia inicial, usa `python3 scripts/migrate-to-supabase.py` con Postgre
 ## Teclado de STUDIO en otro equipo
 
 ### Probar en esta computadora
+
+En Windows, el inicio con `scripts/run-supabase.ps1` instala el motor de teclado
+si falta `.venv-audio`. Requiere Python 3.12. Para instalarlo o repararlo manualmente:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\audio\preparar-motor.ps1
+```
+
+Este instalador prepara el teclado y los instrumentos VST3. La transcripcion de
+archivos usa ademas los modelos descritos en su seccion de instalacion.
+
 
 Inicia una sola instancia de RePiano con el perfil Supabase. Usa **RePiano: Supabase** en VS Code o ejecuta `npm --prefix frontend run build && ./scripts/run-supabase.sh`. Abre [STUDIO en localhost](http://localhost:8080/#studio) y pulsa **PRESETS**. Si ya hay una instancia en el puerto 8080, ciérrala antes de arrancar la versión nueva.
 
