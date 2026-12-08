@@ -35,6 +35,9 @@ const paths = {
   layers: "M2 8l10-5 10 5-10 5z M2 13l10 5 10-5M2 17l10 5 10-5",
   book: "M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z",
   file: "M5 2h9l5 5v15H5z M14 2v6h5",
+  filePlus: "M5 2h9l5 5v15H5z M14 2v6h5M12 11v7m-3.5-3.5h7",
+  copy: "M8 8h12v12H8z M16 4H4v12",
+  trash: "M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",
   sliders: "M3 6h18M3 12h18M3 18h18M7 3v6m9 0v6m-6 0v6",
 };
 export function Icon({ name, size = 16 }) {

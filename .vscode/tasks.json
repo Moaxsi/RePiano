@@ -41,6 +41,59 @@
           "-SkipBuild"
         ]
       }
+    },
+    {
+      "label": "RePiano: API de desarrollo",
+      "type": "shell",
+      "command": "./scripts/run-supabase.sh",
+      "args": ["-Dspring-boot.run.arguments=--server.port=8082 --repiano.local-audio-prewarm=true"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "RePiano: preparar",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "repiano-api",
+        "pattern": { "regexp": "^(.+):(\\d+):(\\d+): (.*)$", "file": 1, "line": 2, "column": 3, "message": 4 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Starting RepianoApplication",
+          "endsPattern": "Started RepianoApplication"
+        }
+      },
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+          "${workspaceFolder}/scripts/run-supabase.ps1", "-SkipBuild", "-Dev"
+        ]
+      }
+    },
+    {
+      "label": "RePiano: Vite",
+      "type": "shell",
+      "command": "npm",
+      "args": ["--prefix", "frontend", "run", "dev", "--", "--port", "5173", "--strictPort"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "REPIANO_API_PORT": "8082" }
+      },
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+          "${workspaceFolder}/scripts/run-supabase.ps1", "-DevWeb"
+        ]
+      },
+      "dependsOn": "RePiano: API de desarrollo",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "repiano-web",
+        "pattern": { "regexp": "^(.+):(\\d+):(\\d+): (.*)$", "file": 1, "line": 2, "column": 3, "message": 4 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "vite",
+          "endsPattern": "Local:.*5173"
+        }
+      }
     }
   ]
 }

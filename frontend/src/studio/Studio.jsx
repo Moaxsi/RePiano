@@ -23,6 +23,7 @@ import { Tool, Icon, MiniNotes, Scope } from "./Controls.jsx";
 import { Playlist } from "./Playlist.jsx";
 import { PianoEditor, Rack, Mixer, Channel, Automation } from "./Editors.jsx";
 import LivePresets from "./LivePresets.jsx";
+import { preloadPresetLibrary } from "./live-library.js";
 import Browser from "./Browser.jsx";
 import "./studio.css";
 
@@ -84,6 +85,7 @@ function remember(session) {
   localStorage.setItem("repiano-studio-session", JSON.stringify(session));
 }
 export default function Studio() {
+  useEffect(preloadPresetLibrary, []);
   const [session, setSession] = useState(() => ({
       doc: newSession(false),
       id: uid(),
@@ -100,7 +102,7 @@ export default function Studio() {
     [big, setBig] = useState(false),
     [browser, setBrowser] = useState(false),
     [picker, setPicker] = useState(false),
-    [live, setLive] = useState(false);
+    [live, setLive] = useState(() => new URLSearchParams(window.location.search).get("presets") === "1");
   const [param, setParam] = useState("volume");
   const [tool, setTool] = useState("select"),
     [zoom, setZoom] = useState(1),

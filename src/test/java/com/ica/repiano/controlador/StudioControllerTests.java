@@ -27,6 +27,20 @@ class StudioControllerTests {
     }
 
     @Test
+    void eliminaSoloElPresetQueCoincideConLaRevision() {
+        var id = UUID.randomUUID();
+        var document = json.readTree("{\"version\":1,\"zones\":[]}");
+        studio.guardar("presets", id, new StudioController.Proyecto("Ensayo", 0, document));
+        studio.guardar("presets", id, new StudioController.Proyecto("Toma nueva", 1, document));
+
+        var stale = assertThrows(ResponseStatusException.class, () -> studio.eliminarPreset("presets", id, 1));
+        assertEquals(409, stale.getStatusCode().value());
+        studio.eliminarPreset("presets", id, 2);
+        var missing = assertThrows(ResponseStatusException.class, () -> studio.abrir("presets", id));
+        assertEquals(404, missing.getStatusCode().value());
+    }
+
+    @Test
     void abreElDocumentoYConservaLaVersionSiDosSesionesGuardanALaVez() {
         var id = UUID.randomUUID();
         var document = json.readTree("{\"version\":1,\"tracks\":[{\"name\":\"Bajo\"}]}");

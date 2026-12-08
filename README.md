@@ -17,7 +17,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\run-supabase.ps1
 El script instala las dependencias de React si faltan, compila la interfaz y Java,
 y arranca Spring Boot con Supabase. Abre <http://localhost:8080/> cuando termine
 el inicio y deja la terminal abierta. Para detenerlo, pulsa Ctrl+C.
-En VS Code tambien puedes usar **RePiano: Supabase** o la tarea **RePiano: iniciar**.
+En VS Code, usa **RePiano: Chrome (desarrollo)** en Ejecutar y depurar. Inicia la API y abre Chrome con recarga automática de React y CSS.
 
 ## Subir cambios desde Windows
 
@@ -43,7 +43,7 @@ se preparan en cada computadora y quedan excluidos de Git.
 
 1. Abre la raíz del repositorio en VS Code e instala las dependencias con `npm --prefix frontend ci`.
 2. Crea `.env.supabase` en esta carpeta y define `DB_PASSWORD` con la contraseña de PostgreSQL del proyecto RePiano (`jwtddxyufvpuzbjdrgxn`), sin comillas. El archivo y los respaldos están excluidos de Git.
-3. Selecciona **RePiano: Supabase** en Ejecutar y depurar. La tarea previa compila React y Java. También puedes ejecutar `npm --prefix frontend run build && ./scripts/run-supabase.sh` desde la terminal.
+3. Selecciona **RePiano: Chrome (desarrollo)** en Ejecutar y depurar. La API de desarrollo usa el puerto 8082 y Chrome abre Vite en el 5173. Para servir una compilación estática desde Spring, ejecuta `npm --prefix frontend run build && ./scripts/run-supabase.sh` desde la terminal.
 4. Abre [RePiano en esta Mac](http://127.0.0.1:8080).
 
 Spring Boot se conecta a Supabase mediante JDBC y el Session pooler (puerto 5432, SSL obligatorio). React usa las rutas `/api` del mismo servidor. El perfil `supabase` valida el esquema de la base al arrancar. Los cambios de esquema se aplican mediante `supabase/migrations/`.
@@ -69,16 +69,16 @@ Este instalador prepara el teclado y los instrumentos VST3. La transcripcion de
 archivos usa ademas los modelos descritos en su seccion de instalacion.
 
 
-Inicia una sola instancia de RePiano con el perfil Supabase. Usa **RePiano: Supabase** en VS Code o ejecuta `npm --prefix frontend run build && ./scripts/run-supabase.sh`. Abre [STUDIO en localhost](http://localhost:8080/#studio) y pulsa **PRESETS**. Si ya hay una instancia en el puerto 8080, ciérrala antes de arrancar la versión nueva.
+Abre **STUDIO → PRESETS**. El motor local se conecta automáticamente y reutiliza los instrumentos ya detectados. Arrastra los extremos de una zona para delimitar sus notas. Cada zona activa el sustain automáticamente entre 1 y 9.
 
-Instala Python 3.12, crea `.venv-audio` con `python3.12 -m venv .venv-audio` e instala `pedalboard==0.9.26` con el Python del entorno. En macOS/Linux esa ruta es `.venv-audio/bin/python`; en Windows, `.venv-audio\Scripts\python.exe`. El motor encuentra los instrumentos VST3 y, en macOS, Audio Units de la cuenta y del sistema. **Volver a detectar** actualiza la lista. Puedes añadir carpetas mediante `REPIANO_PLUGIN_PATHS` antes de abrir el motor, separadas por dos puntos en macOS/Linux o por punto y coma en Windows.
+Instala Python 3.12, crea `.venv-audio` con `python3.12 -m venv .venv-audio` e instala `pedalboard==0.9.26` y `sounddevice==0.5.3` con el Python del entorno. En macOS/Linux esa ruta es `.venv-audio/bin/python`. En Windows, el inicio local prepara el entorno `.venv-audio\Scripts\python.exe` y el motor usa WASAPI cuando está disponible. En Linux, SoundDevice requiere PortAudio del sistema. El motor encuentra los instrumentos VST3 y, en macOS, Audio Units de la cuenta y del sistema. **Volver a detectar** actualiza la lista. Puedes añadir carpetas mediante `REPIANO_PLUGIN_PATHS` antes de abrir el motor, separadas por dos puntos en macOS/Linux o por punto y coma en Windows.
 
 ### Usar la web de Render desde otra laptop
 
 1. Instala y activa los instrumentos AU o VST3 y sus bibliotecas en esa laptop. En Windows utiliza VST3.
 2. En Chrome, abre la web HTTPS de RePiano y entra a **STUDIO > PRESETS**. Pulsa **Descargar motor local** y extrae el ZIP.
 3. En la carpeta extraída, ejecuta `python3.12 motor_local.py --instalar https://tu-repiano.onrender.com` con la dirección exacta de tu despliegue. En Windows usa `py -3.12 motor_local.py --instalar https://tu-repiano.onrender.com`. Para abrirlo otras veces basta el Python del entorno `.venv-motor` y puedes omitir `--instalar`.
-4. Deja el motor abierto, pulsa **Conectar motor local** en RePiano y permite el acceso local en Chrome. Usa **Abrir editor** para ajustar el instrumento en su propia ventana.
+4. Deja el motor abierto y permite el acceso local la primera vez que Chrome te lo solicite. **PRESETS** se conectará automáticamente. Usa **Abrir editor** para ajustar el instrumento en su propia ventana.
 
 El motor escucha en `127.0.0.1:18765` y acepta órdenes únicamente del origen HTTPS elegido. El audio sale por el dispositivo de la laptop. **Guardar preset** envía a Supabase el nombre y formato del instrumento, los rangos, el volumen, el sustain y sus ajustes. El estado nativo se comprime y se limita a 96 KiB comprimidos por instrumento. Cuando pesa más, se guardan los parámetros que el plugin expone y RePiano lo indica. Los presets anteriores se pueden seguir abriendo. El sustain se activa con CC64, CC67, la barra espaciadora o el botón **Pedal**.
 

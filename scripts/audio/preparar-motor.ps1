@@ -13,5 +13,5 @@ if (-not (Test-Path -LiteralPath $audioPython)) {
 
 & $audioPython -m pip install -r scripts/audio/requirements-motor.txt
 if ($LASTEXITCODE -ne 0) { throw "No se pudieron instalar las dependencias del motor." }
-& $audioPython -c "import numpy, pedalboard, mido; from pedalboard.io import AudioStream; print('Motor instalado. Salida:', AudioStream.default_output_device_name)"
+& $audioPython -c "import numpy, pedalboard, mido, sounddevice; print('Motor instalado.')"
 if ($LASTEXITCODE -ne 0) { throw "No se pudo verificar el motor de audio." }

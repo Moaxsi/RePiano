@@ -23,3 +23,10 @@ CREATE TABLE IF NOT EXISTS public.studio_audio (
     audio bytea NOT NULL CHECK (octet_length(audio) BETWEEN 1 AND 67108864)
 );
 ALTER TABLE public.studio_audio ENABLE ROW LEVEL SECURITY;
+
+CREATE TABLE IF NOT EXISTS public.studio_midi_settings (
+    id boolean PRIMARY KEY DEFAULT true CHECK (id),
+    documento jsonb NOT NULL CHECK (jsonb_typeof(documento) = 'object')
+);
+
+ALTER TABLE public.studio_midi_settings ENABLE ROW LEVEL SECURITY;
